@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Torneio Monotype</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#0f0f1a;
+color:white;
+text-align:center;
+}
+
+h1{
+color:gold;
+margin-bottom:30px;
+}
+
+.container{
+display:flex;
+justify-content:center;
+gap:40px;
+flex-wrap:wrap;
+}
+
+.round{
+background:#1c1c2e;
+padding:20px;
+border-radius:10px;
+width:220px;
+}
+
+.match{
+background:#2b2b44;
+padding:10px;
+margin:10px 0;
+border-radius:6px;
+}
+
+input{
+width:90%;
+margin:3px;
+padding:5px;
+border-radius:4px;
+border:none;
+text-align:center;
+}
+
+button{
+margin-top:20px;
+padding:10px 20px;
+background:gold;
+border:none;
+border-radius:6px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.top3{
+margin-top:40px;
+}
+
+.podium{
+display:flex;
+justify-content:center;
+gap:30px;
+margin-top:20px;
+}
+
+.place{
+padding:20px;
+border-radius:10px;
+width:180px;
+}
+
+.first{background:gold;color:black;}
+.second{background:silver;color:black;}
+.third{background:#cd7f32;}
+
+</style>
+</head>
+
+<body>
+
+<h1>Torneio Monotype</h1>
+
+<div class="container">
+
+<!-- OITAVAS -->
+<div class="round">
+<h2>Oitavas</h2>
+
+<div class="match">
+<input id="p1" placeholder="Player 1">
+<input id="p2" placeholder="Player 2">
+</div>
+
+<div class="match">
+<input id="p3" placeholder="Player 3">
+<input id="p4" placeholder="Player 4">
+</div>
+
+<div class="match">
+<input id="p5" placeholder="Player 5">
+<input id="p6" placeholder="Player 6">
+</div>
+
+<div class="match">
+<input id="p7" placeholder="Player 7">
+<input id="p8" placeholder="Player 8">
+</div>
+
+<div class="match">
+<input id="p9" placeholder="Player 9">
+<input id="p10" placeholder="Player 10">
+</div>
+
+<div class="match">
+<input id="p11" placeholder="Player 11">
+<input id="p12" placeholder="Player 12">
+</div>
+
+<div class="match">
+<input id="p13" placeholder="Player 13">
+<input id="p14" placeholder="Player 14">
+</div>
+
+<div class="match">
+<input id="p15" placeholder="Player 15">
+<input id="p16" placeholder="Player 16">
+</div>
+
+</div>
+
+
+<!-- QUARTAS -->
+
+<div class="round">
+<h2>Quartas</h2>
+
+<div class="match">
+<input id="q1" placeholder="Vencedor">
+<input id="q2" placeholder="Vencedor">
+</div>
+
+<div class="match">
+<input id="q3" placeholder="Vencedor">
+<input id="q4" placeholder="Vencedor">
+</div>
+
+</div>
+
+
+<!-- SEMI -->
+
+<div class="round">
+<h2>Semifinal</h2>
+
+<div class="match">
+<input id="s1" placeholder="Finalista">
+<input id="s2" placeholder="Finalista">
+</div>
+
+</div>
+
+
+<!-- FINAL -->
+
+<div class="round">
+<h2>Final</h2>
+
+<div class="match">
+<input id="f1" placeholder="Campeão">
+<input id="f2" placeholder="Vice">
+</div>
+
+<h3>3º Lugar</h3>
+
+<div class="match">
+<input id="t3" placeholder="Terceiro Lugar">
+</div>
+
+</div>
+
+</div>
+
+
+<!-- TOP 3 -->
+
+<div class="top3">
+
+<h2>TOP 3</h2>
+
+<div class="podium">
+
+<div class="place second">
+<h3>🥈 2º Lugar</h3>
+<input id="top2">
+</div>
+
+<div class="place first">
+<h3>🏆 1º Lugar</h3>
+<input id="top1">
+</div>
+
+<div class="place third">
+<h3>🥉 3º Lugar</h3>
+<input id="top3">
+</div>
+
+</div>
+
+</div>
+
+<button onclick="save()">Salvar Torneio</button>
+
+<script>
+
+function save(){
+
+const inputs=document.querySelectorAll("input")
+
+inputs.forEach(input=>{
+localStorage.setItem(input.id,input.value)
+})
+
+alert("Torneio salvo!")
+
+}
+
+function load(){
+
+const inputs=document.querySelectorAll("input")
+
+inputs.forEach(input=>{
+const value=localStorage.getItem(input.id)
+if(value) input.value=value
+})
+
+}
+
+load()
+
+</script>
+
+</body>
+</html>
